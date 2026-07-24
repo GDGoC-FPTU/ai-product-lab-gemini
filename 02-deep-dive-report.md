@@ -1,3 +1,17 @@
+# 📄 Báo Cáo Phân Tích Sâu (Deep-Dive Report) — Nhóm
+
+## 👥 Thông tin thành viên nhóm:
+*   **Tên nhóm:** Gemini
+*   **Thành viên:**
+    1. Phạm Tuấn Việt - 2A202601987
+    2. Nguyễn Duy Lâm - 2A202601073
+    3. Nguyễn Đăng Đức - 2A202601787
+    4. Dương Mạnh Phong - 2A202601557
+    5. Nguyễn Văn An - 2A202601817
+    6. Đào Trung Hiếu - 2A202601059
+
+---
+
 ## 🎯 Quyết định lựa chọn
 
 Sau khi cân nhắc và đánh giá ma trận nỗ lực - tác động, nhóm quyết định chọn bài toán: **Phân loại và định tuyến tự động Ticket yêu cầu bảo trì của cư dân Vinhomes** để thực hiện Deep-Dive. 
