@@ -26,3 +26,20 @@
   * ↩️ **Fallback:** Kế hoạch dự phòng khi LLM trả về kết quả lỗi hoặc không tự tin.
 
 ---
+
+# 🏁 Phase 5 — EVALUATE (Nhóm, 20 min)
+
+### AI Readiness Checklist:
+1. [ ] Chúng tôi có sẵn dữ liệu mẫu/logs sạch để test?
+2. [ ] Rủi ro khi AI sai có nằm trong tầm kiểm soát (qua HITL hoặc Fallback)?
+3. [ ] Stakeholders sẵn sàng thay đổi quy trình làm việc cũ?
+
+### Quyết định cuối cùng của Ban Giám Đốc Vin Smart Future:
+[ ] **GO (Bắt đầu xây dựng Prototype):** Bắt đầu phát triển với scope hẹp.
+[ ] **NOT YET (Cần tích lũy thêm dữ liệu/xác lập baseline):** Trì hoãn để chuẩn bị thêm.
+[ ] **NO-GO (Không khả thi / Rule-based tốt hơn):** Hủy bỏ dự án AI này.
+
+**Justification (Lý giải quyết định dựa trên bằng chứng kỹ thuật và chi phí):**
+> *Viết lý giải chi tiết tại đây*
+
+---
