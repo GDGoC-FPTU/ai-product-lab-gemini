@@ -3,7 +3,7 @@
 ## 👥 Thông tin thành viên nhóm:
 *   **Tên nhóm:** Gemini
 *   **Thành viên:**
-    1. Phạm Tuấn Việt - 2A202601987
+    1. Phạm Tuấn Việt - 2A202601987 - (Nhóm trưởng)
     2. Nguyễn Duy Lâm - 2A202601073
     3. Nguyễn Đăng Đức - 2A202601787
     4. Dương Mạnh Phong - 2A202601557
