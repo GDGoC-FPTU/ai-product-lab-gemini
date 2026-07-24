@@ -1,13 +1,7 @@
 # 📄 Báo Cáo Phân Tích Sâu (Deep-Dive Report) — Nhóm
 
 ## 👥 Thông tin thành viên nhóm:
-*   **Tên nhóm:** [Điền tên nhóm của bạn tại đây]
-*   **Thành viên:**
-    1.  [Họ và tên thành viên 1] - [MSSV 1] (Nhóm trưởng)
-    2.  [Họ và tên thành viên 2] - [MSSV 2]
-    3.  [Họ và tên thành viên 3] - [MSSV 3]
-
----
+*   **Tên nhóm:*Gemini* 
 
 ## 🗳️ 1. Quyết định lựa chọn bài toán
 Nhóm quyết định chọn bài toán: **Xanh SM — Xử lý sự cố sạc pin / hết pin thực địa của tài xế**.

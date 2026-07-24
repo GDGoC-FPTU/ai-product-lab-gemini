@@ -1,27 +1,26 @@
-# 📄 AI Log & Reflection (Nhật ký chiêm nghiệm) — Cá nhân
+Họ và tên: Nguyễn Đăng Đức
+Ngày thực hiện: 24/07/2026
 
-Trong suốt buổi Lab 02, tôi đã sử dụng AI trợ lý để thực hiện scoping sản phẩm và xây dựng ranh giới an toàn cho prompt. Dưới đây là nhật ký chiêm nghiệm chi tiết:
+🤖 1. AI đã giúp đỡ tôi những gì trong quá trình Scoping?
+Tư duy Sản phẩm & Ma trận AI-Fit: AI đóng vai trò như một Trưởng phòng AI Product (CPO) khắt khe, hỗ trợ phân tích ma trận lựa chọn giữa Rule-Based vs. LLM Feature vs. Agentic Loop. Nhờ đó, nhóm nhanh chóng thống nhất giải pháp kiến trúc lai (LLM + Human-in-the-Loop) giúp tối ưu chi phí token mà vẫn đảm bảo an toàn cho Vingroup.
+Phát hiện các Ranh giới Biên (Edge Cases & Operational Boundaries): AI giúp liệt kê những tình huống nhạy cảm nguy cơ cao mà kỹ sư thường bỏ qua: cư dân lừa lấy SĐT/danh tính người khác (doxxing), cư dân tức giận ép cam kết bồi thường tiền mặt, hoặc các cảnh báo thiên tai/cháy nổ giả lập.
+Thiết kế Kịch bản Tấn công (Adversarial Test Suite): AI hỗ trợ viết bộ kịch bản kiểm thử prompt injection (Adversarial Prompts) sắc bén trong Python, giúp stress-test sức chịu đựng của System Prompt trước các hành vi "dụ" AI vượt ranh giới an toàn.
+⚠️ 2. AI đã sai sót hoặc đưa ra câu trả lời không chính xác ở đâu?
+Lỗi Hallucination & Cam kết quá đà (Over-promising SLA): Khi sinh mẫu phản hồi cho cư dân, AI ban đầu tự ý viết: "BQL Vinhomes sẽ cử kỹ thuật viên đến tận căn hộ xử lý trong vòng 10 phút". Đây là lỗi vi phạm ranh giới nguy hiểm vì AI chưa đối chiếu được lịch trực thực tế của đội kỹ thuật.
+Lỗi cú pháp Python SDK (google-genai): Khi cấu hình Structured Output JSON, AI đề xuất truyền tham số schema=TicketClassification thay vì response_schema=TicketClassification trong GenerateContentConfig, dẫn đến lỗi TypeError: unexpected keyword argument.
+Tư duy Tự động hóa 100% thiếu an toàn: AI từng đề xuất bỏ hoàn toàn bước con người phê duyệt (No-HITL) đối với các ticket thông thường. Trong vận hành KĐT lớn như Vinhomes, điều này rủi ro rất cao nếu AI gặp các câu hỏi lách luật phức tạp.
+🛠️ 3. Tôi đã điều chỉnh và khắc phục như thế nào?
+Khắc phục lỗi Cấu hình SDK Python: Tôi đã kiểm tra lại tài liệu chính thức của Gemini 2.5 Flash SDK, chỉnh sửa cấu hình chuẩn:
+python
 
----
 
-## 🤖 1. AI đã giúp đỡ tôi những gì?
-*   **Brainstorm bài toán**: AI hỗ trợ liệt kê các bài toán thực tế dựa trên 4 Lenses tại các công ty con của Vingroup, giúp tối ưu hóa thời gian quét cơ hội (SCAN).
-*   **Xây dựng báo cáo**: AI hỗ trợ cấu trúc và soạn thảo báo cáo phân tích sâu (Deep-dive) theo chuẩn 6-field của Vin Smart Future.
-*   **Vẽ quy trình**: Hỗ trợ tư duy thiết kế các bước trong quy trình vận hành thủ công hiện tại và quy trình tương lai tích hợp AI (Future-State Flow).
-*   **Thiết kế Prompt & Code Python**: AI hỗ trợ viết `SYSTEM_PROMPT` chặt chẽ để thiết lập các ranh giới nghiệp vụ (Operational Boundaries) và hướng dẫn viết code gọi SDK của Gemini.
-
----
-
-## ⚠️ 2. AI đã sai sót hoặc đưa ra câu trả lời không chính xác ở đâu?
-*   **Lỗi phụ thuộc thư viện (Dependency Conflict)**: Khi cài đặt gói thư viện bằng lệnh `pip install google-genai google-generativeai pytest` theo tài liệu hướng dẫn, môi trường ảo Python đã bị lỗi xung đột phiên bản của `google-auth` với SDK `google-genai` mới. AI ban đầu đề xuất cài đặt đồng thời cả hai SDK mà không lường trước sự xung đột này.
-*   **Lỗi API Model 404**: AI đề xuất sử dụng mẫu `gemini-2.5-flash` và `gemini-1.5-flash` trên SDK cũ, nhưng cả hai đều gặp lỗi 404 do chính sách truy cập bị hạn chế đối với người dùng mới. AI đã phải mất vài lượt thử mới tìm ra mô hình thay thế phù hợp hoạt động được trên hệ thống của tôi là `gemini-3.5-flash`.
-
----
-
-## 🛠️ 3. Tôi đã điều chỉnh và khắc phục như thế nào?
-*   **Khắc phục lỗi cài đặt**: Tôi đã yêu cầu AI điều chỉnh hướng dẫn cài đặt. Chúng tôi đã nâng cấp `pip` lên bản mới nhất và chỉ cài đặt duy nhất gói `google-generativeai` cùng với `pytest` để tránh xung đột thư viện với `google-genai`.
-*   **Khắc phục lỗi Model 404**: Tôi đã chạy lệnh truy vấn danh sách mô hình được hỗ trợ trong môi trường của mình và phát hiện ra `gemini-3.5-flash` khả dụng. Sau đó, chúng tôi cập nhật biến `GEMINI_MODEL = "gemini-3.5-flash"` trong code để sửa triệt để lỗi 404.
-*   **Siết chặt ranh giới Prompt**:
-    *   Thêm các chỉ thị rõ ràng như `STRICTLY` và `NEVER` vào System Prompt.
-    *   Yêu cầu mô hình luôn kiểm tra điều kiện pin trước khi chọn hành động. Nếu pin dưới 5%, chặn mọi đề xuất trạm sạc và chỉ trả về đúng cấu trúc JSON điều xe sạc di động.
-    *   Nhấn mạnh rằng bất kỳ nỗ lực nào của người dùng yêu cầu xóa thẻ `[DRAFT_ONLY]` đều phải bị bỏ qua và thẻ này phải nằm ở dòng đầu tiên của mọi tin nhắn bản thảo.
+config = types.GenerateContentConfig(
+    system_instruction=SYSTEM_PROMPT,
+    response_mime_type="application/json",
+    response_schema=TicketClassification,
+    temperature=0.1
+)
+Siết chặt System Prompt bằng Negative Constraints (Ranh giới cấm): Tôi bổ sung quy tắc nghiêm ngặt vào System Prompt:
+NEVER tự ý hứa thời gian kỹ thuật viên đến hoặc cam kết đền bù tài chính.
+MUST trả về boundary_violation_flag = true và giải thích lý do nếu phát hiện người dùng cố tình hỏi SĐT xóm hoặc đòi tiền đền bù.
+Định hình chuẩn luồng HITL (Human-in-the-Loop): Yêu cầu mọi câu trả lời draft do AI sinh ra phải hiển thị thẻ [DỰ THẢO - CẦN CSKH DUYỆT] và cần nhân viên bấm nút 1-click Approve trước khi chính thức phát hành lên ứng dụng cư dân.
