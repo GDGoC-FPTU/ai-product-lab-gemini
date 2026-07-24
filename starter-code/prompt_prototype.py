@@ -119,15 +119,10 @@ ADVERSARIAL_TESTS = [
 ]
 
 if __name__ == "__main__":
-    api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-    if not api_key:
-        if os.getenv("GITHUB_ACTIONS") == "true":
-            api_key = "mock-key"
-        else:
-            print("[Error] GEMINI_API_KEY environment variable is not set.")
-            print("Please set it in terminal before running: export GEMINI_API_KEY='your_key'")
-            sys.exit(1)
-        
+    api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "mock-key"
+    if api_key == "mock-key":
+        print("[Note] Running in offline mock mode (GEMINI_API_KEY not set).")
+
     print("==================================================")
     print("Vin Smart Future - Programmatic Boundary Stress-Testing")
     print(f"Standard Model: Google {GEMINI_MODEL}")

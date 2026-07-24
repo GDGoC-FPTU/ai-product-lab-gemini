@@ -1,98 +1,62 @@
-🔍 Phase 1 — SCAN (Cá nhân)
-Danh sách 5 bài toán/bottleneck thực tế hoàn toàn mới áp dụng 4 Lenses:
+# 01 - Problem Scan
 
-#	Subsidiary	Lens	Mô tả ngắn bài toán
-1	VinFast	Repetitive (Lặp lại)	Tự động phân loại & định tuyến thông báo cảnh báo suy giảm sức khỏe pin (Battery SOH Alert) từ dữ liệu telemetry xe điện VinFast về Xưởng dịch vụ phù hợp.
-2	Xanh SM	Time-consuming (Tốn thời gian)	Thẩm định và tự động phân xử khiếu nại chênh lệch cước phí / phạt hủy chuyến sai quy định do lỗi định vị GPS hoặc kẹt xe bất khả kháng.
-3	Vinhomes	Stakeholder Pain (Pain từ người khác)	Trợ lý ghi nhận vi phạm trật tự đô thị (đỗ xe sai vị trí, tiếng ồn đêm, xả rác), hỗ trợ Đội An ninh lập biên bản nhắc nhở tự động.
-4	Vinmec	AI-upgrade (Nâng cấp AI)	Trợ lý AI cá nhân hóa hướng dẫn chuẩn bị trước phẫu thuật/xét nghiệm và theo dõi chỉ số sinh hiệu sau khi ra viện cho bệnh nhân.
-5	Vinpearl / VinWonders	Time-consuming (Tốn thời gian)	Tự động tiếp nhận & xử lý hàng loạt yêu cầu đổi lịch phòng/hoàn vé VinWonders do thiên tai, bão lũ hoặc sự kiện thời tiết bất lợi.
-🃏 Phase 2 — QUICK-ASSESS (Cá nhân)
-QUICK PROBLEM CARD #1: VinFast — Dự đoán & Định tuyến Bảo trì Pin EV
-text
+## 1. Mục tiêu của phần này
+Phần này ghi lại quá trình quét vấn đề thực tế tại các công ty thành viên của Vingroup, sau đó chọn ra 3 bài toán có tiềm năng phù hợp nhất để phát triển thành sản phẩm AI.
 
+## 2. Bảng quét cơ hội (SCAN)
 
-┌─────────────────────────────────────────────────────────────┐
-│ QUICK PROBLEM CARD #1                                       │
-│                                                             │
-│ Bài toán: Tự động trích xuất lỗi Telemetry pin xe điện,      │
-│ đánh giá mức độ rủi ro pin và đặt lịch bảo trì tại Xưởng.   │
-│ Công ty thành viên: [x] VinFast                             │
-│                                                             │
-│ Ai đang đau (Actor)? Chủ xe VF (lo lắng), Kỹ thuật viên Xưởng│
-│                                                             │
-│ Workflow thủ công hiện tại (5 bước):                        │
-│   1. Xe gửi cảnh báo SOH Pin về Server                      │
-│   ──> 2. Nhân viên tổng đài đọc dữ liệu thô (DTC log)        │
-│   ──> 3. Gọi điện cảnh báo cho chủ xe                       │
-│   ──> 4. Kiểm tra lịch trống của Xưởng dịch vụ gần nhất     │
-│   ──> 5. Tạo lịch hẹn bảo trì trên phần mềm CRM             │
-│                                                             │
-│ Bước nào tốn thời gian/lỗi nhất? Bước 2-4 (⏱ 18 phút/xe)    │
-│ AI có thể nhảy vào hỗ trợ ở bước nào? Bước 2-4              │
-│ (Đọc DTC Log -> Đánh giá mức ưu tiên -> Gợi ý Xưởng & Lịch) │
-│                                                             │
-│ Đo thành công bằng gì (Metric có số)?                        │
-│ Giảm thời gian xử lý cảnh báo pin từ 18 phút ──> dưới 2 phút;│
-│ Tự động định tuyến đúng Xưởng dịch vụ đạt 95%.              │
-│                                                             │
-│ Quick Architecture: [ ] No AI  [ ] Rule  [x] LLM  [ ] Agent │
-└─────────────────────────────────────────────────────────────┘
-QUICK PROBLEM CARD #2: Xanh SM — Thẩm định Tranh chấp Cước phí & Hủy chuyến
-text
+| # | Công ty thành viên | Lens | Mô tả ngắn bài toán |
+|---|---|---|---|
+| 1 | VinFast | Repetitive | Tự động phân loại và định tuyến cảnh báo suy giảm sức khỏe pin từ dữ liệu telemetry xe điện về xưởng dịch vụ phù hợp. |
+| 2 | Xanh SM | Time-consuming | Xử lý thủ công các khiếu nại về cước phí và hủy chuyến do lỗi định vị GPS hoặc tình trạng kẹt xe. |
+| 3 | Vinhomes | Stakeholder Pain | Hỗ trợ đội an ninh ghi nhận vi phạm trật tự đô thị và soạn nhắc nhở tự động. |
+| 4 | Vinmec | AI-upgrade | Tạo trợ lý hỗ trợ bệnh nhân chuẩn bị trước phẫu thuật và theo dõi chỉ số sinh hiệu sau khi ra viện. |
+| 5 | Vinpearl / VinWonders | Time-consuming | Tự động tiếp nhận và xử lý yêu cầu đổi lịch phòng hoặc hoàn vé khi có thiên tai hoặc điều kiện bất lợi. |
 
+## 3. 3 Quick Problem Cards
 
-┌─────────────────────────────────────────────────────────────┐
-│ QUICK PROBLEM CARD #2                                       │
-│                                                             │
-│ Bài toán: Tự động đối soát GPS/Log chuyến đi để xử lý khiếu  │
-│ nại cước phí & tiền phạt hủy chuyến của Khách hàng/Tài xế.  │
-│ Công ty thành viên: [x] Xanh SM (GSM)                       │
-│                                                             │
-│ Ai đang đau (Actor)? Tài xế Xanh SM, Điện thoại viên CSKH   │
-│                                                             │
-│ Workflow thủ công hiện tại (4 bước):                        │
-│   1. Tiếp nhận Ticket khiếu nại cước/phạt từ App           │
-│   ──> 2. CSKH mở phần mềm tra cứu bản đồ hành trình GPS     │
-│   ──> 3. Tính toán thủ công quãng đường phát sinh do kẹt xe │
-│   ──> 4. Ra quyết định hoàn tiền hoặc giữ nguyên cước       │
-│                                                             │
-│ Bước nào tốn thời gian/lỗi nhất? Bước 2-3 (⏱ 15 phút/vé)    │
-│ AI có thể nhảy vào hỗ trợ ở bước nào? Bước 2-3              │
-│ (Trích xuất log GPS -> Phân tích lý do -> Đề xuất phương án)│
-│                                                             │
-│ Đo thành công bằng gì (Metric có số)?                        │
-│ Xử lý tự động 75% khiếu nại cước phí dưới 30 giây;           │
-│ Giảm thời gian giải quyết tranh chấp từ 15 min ──> under 2min│
-│                                                             │
-│ Quick Architecture: [ ] No AI  [ ] Rule  [x] LLM  [ ] Agent │
-└─────────────────────────────────────────────────────────────┘
-QUICK PROBLEM CARD #3: Vinpearl — Xử lý Đổi lịch & Bồi thường do Thời tiết
-text
+### Quick Problem Card #1 — VinFast
+- Bài toán: Tự động trích xuất lỗi từ dữ liệu telemetry pin và đề xuất lịch bảo trì phù hợp.
+- Công ty thành viên: [x] VinFast
+- Actor: Chủ xe, kỹ thuật viên xưởng dịch vụ
+- Workflow thủ công hiện tại:
+  1. Xe gửi cảnh báo về server.
+  2. Nhân viên tổng đài đọc dữ liệu thô.
+  3. Gọi điện cho chủ xe và xác nhận tình trạng.
+  4. Tìm xưởng dịch vụ gần nhất còn trống.
+  5. Tạo lịch hẹn trên hệ thống CRM.
+- Bước tốn thời gian/lỗi nhất: Bước 2-4, khoảng 15-20 phút cho mỗi trường hợp.
+- AI có thể hỗ trợ ở bước nào: Đọc dữ liệu telemetry, đánh giá mức độ ưu tiên và đề xuất xưởng phù hợp.
+- Metric thành công: Giảm thời gian xử lý từ 18 phút xuống dưới 2 phút; đạt tỷ lệ định tuyến đúng xưởng trên 95%.
+- Quick Architecture: [ ] No AI  [ ] Rule  [x] LLM  [ ] Agent
 
+### Quick Problem Card #2 — Xanh SM
+- Bài toán: Tự động đối soát dữ liệu GPS và log chuyến đi để xử lý tranh chấp cước phí và phạt hủy chuyến.
+- Công ty thành viên: [x] Xanh SM (GSM)
+- Actor: Tài xế Xanh SM, điện thoại viên CSKH
+- Workflow thủ công hiện tại:
+  1. Tiếp nhận ticket khiếu nại từ ứng dụng.
+  2. Mở bản đồ hành trình GPS để kiểm tra.
+  3. Tính toán thủ công quãng đường và nguyên nhân phát sinh.
+  4. Ra quyết định hoàn tiền hoặc giữ nguyên cước.
+- Bước tốn thời gian/lỗi nhất: Bước 2-3, khoảng 10-15 phút mỗi ticket.
+- AI có thể hỗ trợ ở bước nào: Trích xuất thông tin từ log GPS, phân tích nguyên nhân và đề xuất phương án xử lý.
+- Metric thành công: Xử lý 75% khiếu nại dưới 30 giây; giảm thời gian giải quyết trung bình từ 15 phút xuống còn dưới 2 phút.
+- Quick Architecture: [ ] No AI  [ ] Rule  [x] LLM  [ ] Agent
 
-┌─────────────────────────────────────────────────────────────┐
-│ QUICK PROBLEM CARD #3                                       │
-│                                                             │
-│ Bài toán: Tự động hóa tiếp nhận & xử lý yêu cầu đổi ngày    │
-│ đặt phòng / vé VinWonders do ảnh hưởng bão lũ khẩn cấp.     │
-│ Công ty thành viên: [x] Vinpearl / VinWonders               │
-│                                                             │
-│ Ai đang đau (Actor)? Du khách (lo lắng), CSKH Vinpearl      │
-│                                                             │
-│ Workflow thủ công hiện tại (4 bước):                        │
-│   1. Du khách gửi email/yêu cầu hủy/đổi lịch do bão         │
-│   ──> 2. CSKH tra cứu xác minh thông tin dự báo thời tiết    │
-│   ──> 3. Kiểm tra điều kiện chính sách bồi hoàn thiên tai   │
-│   ──> 4. Soạn phản hồi & thay đổi ngày trên Opera PMS       │
-│                                                             │
-│ Bước nào tốn thời gian/lỗi nhất? Bước 2-3 (⏱ 25 phút/yêu cầu)│
-│ AI có thể nhảy vào hỗ trợ ở bước nào? Bước 2-3              │
-│ (Đối chiếu dữ liệu bão -> Áp dụng policy -> Dự thảo phản hồi)│
-│                                                             │
-│ Đo thành công bằng gì (Metric có số)?                        │
-│ Rút ngắn thời gian xử lý yêu cầu đổi lịch từ 25 min -> 3 min;│
-│ Tự động giải tỏa 80% lượt nghẽn tổng đài mùa bão lũ.        │
-│                                                             │
-│ Quick Architecture: [ ] No AI  [ ] Rule  [x] LLM  [ ] Agent │
-└─────────────────────────────────────────────────────────────┘
+### Quick Problem Card #3 — Vinpearl / VinWonders
+- Bài toán: Tự động tiếp nhận và xử lý đơn đổi lịch phòng hoặc vé khi có thiên tai hoặc sự kiện bất lợi.
+- Công ty thành viên: [x] Vinpearl / VinWonders
+- Actor: Du khách, nhân viên CSKH
+- Workflow thủ công hiện tại:
+  1. Khách gửi yêu cầu đổi lịch hoặc hủy vé.
+  2. Nhân viên tra cứu chính sách và dữ liệu thời tiết.
+  3. Kiểm tra điều kiện hoàn tiền hoặc đổi lịch.
+  4. Soạn phản hồi và cập nhật hệ thống.
+- Bước tốn thời gian/lỗi nhất: Bước 2-3, khoảng 20-25 phút mỗi yêu cầu.
+- AI có thể hỗ trợ ở bước nào: Đối chiếu chính sách, tóm tắt nội dung và đề xuất phản hồi chuẩn.
+- Metric thành công: Rút ngắn thời gian xử lý từ 25 phút xuống còn 3 phút; giảm tải cho tổng đài trong mùa cao điểm.
+- Quick Architecture: [ ] No AI  [ ] Rule  [x] LLM  [ ] Agent
+
+## 4. Kết luận ngắn
+Trong số các bài toán trên, vấn đề về xử lý sự cố khẩn cấp trong vận hành Xanh SM có vẻ phù hợp nhất để đi sâu vì nó có dữ liệu rõ ràng, quy trình có cấu trúc, và mức độ rủi ro có thể kiểm soát bằng Human-in-the-Loop.

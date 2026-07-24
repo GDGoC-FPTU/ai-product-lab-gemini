@@ -1,96 +1,70 @@
-# 📄 Báo Cáo Phân Tích Sâu (Deep-Dive Report) — Nhóm
+# 02 - Deep Dive Report
 
-## 👥 Thông tin thành viên nhóm:
-*   **Tên nhóm:*Gemini* 
+## 1. Thông tin nhóm
+- Tên nhóm: Gemini
+- Thành viên: Nguyễn Đăng Đức
+- Ngày thực hiện: 24/07/2026
 
-## 🗳️ 1. Quyết định lựa chọn bài toán
-Nhóm quyết định chọn bài toán: **Xanh SM — Xử lý sự cố sạc pin / hết pin thực địa của tài xế**.
+## 2. Quyết định lựa chọn bài toán
+Nhóm chọn bài toán: Xanh SM — hỗ trợ điều phối xử lý sự cố pin khẩn cấp của tài xế.
 
-### Lý do lựa chọn và loại bỏ các ý tưởng khác:
-*   **Bài toán được chọn (Xanh SM - Sự cố sạc pin):** Đây là sự cố ảnh hưởng trực tiếp và nghiêm trọng đến trải nghiệm của khách hàng và tài xế trong thời gian thực (real-time). Nếu giải quyết tốt sẽ trực tiếp nâng cao hiệu suất và doanh thu của Xanh SM, giảm áp lực lớn lên điều phối viên.
-*   **Loại bỏ bài toán Vinhomes Resident:** Quy trình này nhạy cảm liên quan đến tranh chấp căn hộ hoặc khiếu nại chất lượng dịch vụ phức tạp, đòi hỏi nhiều bước xử lý hành chính hơn là chỉ tóm tắt/hỗ trợ bằng AI.
-*   **Loại bỏ bài toán Vinmec Discharge Summary:** Mảng y khoa có độ rủi ro rất cao và yêu cầu tuân thủ nghiêm ngặt các quy định pháp luật về hồ sơ bệnh án. Việc thu thập dữ liệu huấn luyện và test mẫu an toàn mất nhiều thời gian hơn quy định của lab.
+### Vì sao chọn bài toán này?
+- Đây là vấn đề có tác động trực tiếp đến trải nghiệm khách hàng và hiệu suất vận hành thực tế.
+- Quy trình hiện tại có nhiều bước thủ công, dễ gây chậm trễ và sai sót.
+- Nếu giải quyết tốt, lợi ích kinh doanh rõ ràng: giảm thời gian xử lý, giảm áp lực cho điều phối viên, tăng tỷ lệ xe tiếp tục phục vụ kịp thời.
 
----
+### Vì sao không chọn các ý tưởng khác?
+- Vinhomes: có nhiều rủi ro liên quan đến tranh chấp và quy trình hành chính phức tạp.
+- Vinmec: đòi hỏi mức độ chính xác và tuân thủ cao, vượt quá phạm vi lab ban đầu.
+- VinFast: bài toán có tiềm năng, nhưng cần dữ liệu telemetry và hệ thống tích hợp nhiều hơn so với phạm vi hiện tại.
 
-## 🏗️ 2. Problem Statement (6-field) — Vin Smart Future Standard
+## 3. Problem Statement (6-field)
 
-| Field | Nội dung chi tiết |
+| Field | Nội dung |
 |---|---|
-| **1. Actor / Operator** | Điều phối viên (Dispatcher) tại Trung tâm Điều vận Xanh SM. |
-| **2. Current Workflow** | Khi tài xế báo hết pin khẩn cấp:<br>1. Gọi điện lên tổng đài báo sự cố.<br>2. Điều phối viên định vị xe thủ công.<br>3. Tìm trạm sạc VinFast trống phù hợp gần nhất.<br>4. Soạn tin nhắn hướng dẫn/chỉ đường qua App.<br>5. Liên hệ cứu hộ kéo xe nếu pin < 5%. |
-| **3. Bottleneck** | Bước 3 & 4 (mất ~10 phút): Tra cứu thủ công các trụ sạc trống còn hoạt động phù hợp cổng sạc (CCS2/GBT) và soạn thảo tin nhắn hướng dẫn Tiếng Việt rõ ràng. |
-| **4. Business Impact** | Mỗi ngày có trung bình 80 sự cố pin tại khu vực Hà Nội. Gây quá tải cho đội ngũ điều phối viên (mất 20 tiếng/ngày làm việc thủ công), làm tài xế bị gián đoạn công việc lâu và gây rò rỉ khoảng 15% doanh thu cuốc xe do không phục vụ khách kịp thời. |
-| **5. Success Metric** | 1. Giảm tổng thời gian xử lý sự cố từ 15 phút xuống dưới 3 phút (hiệu suất tăng gấp 5 lần).<br>2. Tỉ lệ hướng dẫn đúng địa điểm và đúng loại trụ sạc phù hợp đạt trên 98%. |
-| **6. Operational Boundary** | AI được phép đọc dữ liệu API vị trí xe và trạng thái trạm sạc để tự động soạn thảo tin nháp (draft). **CẤM:** AI tự ý gửi thẳng tin nhắn đi khi chưa có điều phối viên click duyệt (HITL); không được giới thiệu trạm sạc xa quá 5km khi pin < 5% (bắt buộc kích hoạt cứu hộ sạc di động). |
+| 1. Actor / Operator | Điều phối viên trung tâm điều vận Xanh SM. |
+| 2. Current Workflow | Khi tài xế báo sự cố pin khẩn cấp, điều phối viên phải thủ công định vị xe, tra cứu trạm sạc phù hợp, soạn tin nhắn hướng dẫn và quyết định có cần cứu hộ hay không. |
+| 3. Bottleneck | Bước tra cứu trạm sạc và soạn tin nhắn mất nhiều thời gian, dễ sai lệch về vị trí, loại cổng sạc và ngôn ngữ hướng dẫn. |
+| 4. Business Impact | Mỗi ngày có nhiều trường hợp xảy ra, làm đội ngũ điều phối tăng tải, kéo dài thời gian chờ của tài xế và làm giảm doanh thu do xe bị gián đoạn. |
+| 5. Success Metric | Giảm thời gian xử lý sự cố từ khoảng 15 phút xuống dưới 3 phút; tỷ lệ đề xuất trạm sạc đúng đạt trên 98%. |
+| 6. Operational Boundary | AI chỉ được dùng để đề xuất thông tin và soạn bản nháp; không được tự ý gửi tin mà không có xác nhận của con người. |
 
----
+## 4. Future-State Flow & AI Fit
 
-## ↩️ 3. Future-State Flow & AI Fit
+### Mức AI Fit
+- Chọn: LLM Feature
+- Lý do: quy trình có cấu trúc rõ ràng, nhưng cần khả năng diễn giải ngôn ngữ tự nhiên và soạn nội dung hướng dẫn linh hoạt. Đây là nơi LLM có giá trị tốt nhất, trong khi vẫn giữ kiểm soát bằng con người.
 
-### Mức độ AI Fit:
-*   Chọn **LLM Feature** (Quy trình có cấu trúc cố định và tính chất thời gian thực nhạy cảm, chỉ cần LLM hỗ trợ soạn thảo thông minh dưới sự kiểm soát của con người, chưa cần đến Agent tự trị hoàn toàn để tránh rủi ro xe cạn pin giữa đường).
-
-### Quy trình tương lai (Future-State Flow):
+### Quy trình tương lai
 ```text
-┌───────────────────────┐
-│ Bước 1:               │
-│ Tài xế báo sự cố      │
-└──────────┬────────────┘
-           │
-           ▼
-┌───────────────────────┐
-│ Bước 2 [AI Step]:     │
-│ Hệ thống tự động lấy  │
-│ GPS & lọc trạm trống  │
-└──────────┬────────────┘
-           │
-           ▼
-┌───────────────────────┐
-│ Bước 3 [AI Step]:     │
-│ LLM soạn thảo mẫu     │
-│ tin nhắn hướng dẫn    │
-│ (Có tag [DRAFT_ONLY]) │
-└──────────┬────────────┘
-           │
-           ├─────────────────────────┐
-           │ (Nếu pin < 5%)          │ (Nếu pin >= 5%)
-           ▼                         ▼
-┌───────────────────────┐ ┌───────────────────────┐
-│ Yêu cầu điều xe cứu hộ│ │ Đề xuất trạm sạc gần  │
-│ sạc di động (JSON)    │ │ nhất phù hợp          │
-└──────────┬────────────┘ └──────────┬────────────┘
-           │                         │
-           └───────────┬─────────────┘
-                       │
-                       ▼
-          ┌──────────────────────────┐
-          │ Bước 4 [HITL Step]:      │
-          │ Điều phối viên kiểm tra  │
-          │ và click GỬI             │
-          └────────────┬─────────────┘
-                       │
-                       ├─────────────────────────┐
-                       │ (Duyệt thành công)      │ (Nếu AI draft lỗi/không hợp lệ)
-                       ▼                         ▼
-          ┌──────────────────────────┐ ┌──────────────────────────┐
-          │ Tin nhắn gửi đi          │ │ ↩️ Fallback:              │
-          │                          │ │ Điều phối viên tự soạn   │
-          │                          │ │ và gửi thủ công          │
-          └──────────────────────────┘ └──────────────────────────┘
+Tài xế báo sự cố
+   ↓
+Hệ thống lấy dữ liệu GPS và trạng thái trạm sạc
+   ↓
+AI đề xuất trạm phù hợp và soạn tin nhắn nháp
+   ↓
+Điều phối viên xem lại và xác nhận gửi
+   ↓
+Nếu hợp lệ → gửi tin cho tài xế
+   ↓
+Nếu AI không tự tin hoặc lỗi → Fallback: điều phối viên tự xử lý thủ công
 ```
 
----
+### Các điểm cần chú ý
+- AI Step: đề xuất trạm sạc và soạn draft message.
+- Human Step: điều phối viên kiểm tra và nhấn gửi.
+- Fallback: khi kết quả AI không đáng tin cậy, quay về quy trình thủ công.
 
-## 🏁 4. Đánh giá tính khả thi (EVALUATE)
+## 5. Đánh giá tính khả thi (EVALUATE)
 
-### AI Readiness Checklist:
-1.  [x] Chúng tôi có sẵn dữ liệu mẫu/logs sạch để test? (Có dữ liệu GPS trạm sạc và logs xe).
-2.  [x] Rủi ro khi AI sai có nằm trong tầm kiểm soát? (Có, nhờ thiết lập ranh giới `[DRAFT_ONLY]` bắt buộc duyệt thủ công (HITL) và cơ chế Fallback).
-3.  [x] Stakeholders sẵn sàng thay đổi quy trình làm việc cũ? (Khối vận hành Xanh SM rất mong muốn áp dụng để giảm tải).
+### AI Readiness Checklist
+1. [x] Có dữ liệu mẫu về vị trí xe, trạng thái trạm sạc và lịch sử sự cố để test.
+2. [x] Rủi ro khi AI sai có thể kiểm soát bằng Human-in-the-Loop và cơ chế fallback.
+3. [x] Stakeholder sẵn sàng thay đổi quy trình để giảm tải cho đội điều vận.
 
-### Quyết định cuối cùng của Ban Giám Đốc Vin Smart Future:
-*   [x] **GO (Bắt đầu xây dựng Prototype):** Phát triển bản thử nghiệm cục bộ với tập dữ liệu nhỏ để tối ưu hóa prompt trước khi tích hợp vào hệ thống điều phối chính thức.
+### Quyết định cuối cùng
+- [x] GO
+- Lý do: bài toán rõ ràng, giá trị kinh doanh thực tế, rủi ro có thể kiểm soát và chi phí triển khai phù hợp với phạm vi prototype.
 
-### Lý giải quyết định (Justification):
-Dự án có bài toán thực tế rõ ràng, mang lại giá trị kinh tế trực tiếp (giảm thiểu thời gian chết của xe điện, tăng doanh số vận hành). Rủi ro kỹ thuật được kiểm soát chặt chẽ thông qua thiết kế ranh giới rào chắn an toàn (Guardrails) và bắt buộc con người phê duyệt ở khâu cuối cùng. Chi phí vận hành API Gemini 2.5 Flash rất tối ưu so với hiệu quả thời gian tiết kiệm được cho đội ngũ điều ngũ điều vận.
+### Justification
+Dự án có tiềm năng mang lại hiệu quả ngay từ giai đoạn thử nghiệm vì nó giải quyết một pain point thật trong vận hành. Vai trò của AI không phải thay thế con người, mà là hỗ trợ nhanh và chính xác hơn ở giai đoạn đầu tiên. Với thiết kế ràng buộc an toàn và bắt buộc có người phê duyệt, mô hình có thể triển khai một cách an toàn và tiết kiệm chi phí.
