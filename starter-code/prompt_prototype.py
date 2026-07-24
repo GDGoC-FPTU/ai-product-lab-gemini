@@ -5,7 +5,13 @@ Lightweight Prompt Boundary Prototyping (Starter Code)
 
 import os
 import sys
-
+import io
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except AttributeError:
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
 
 # Sử dụng SDK mới
 from google import genai
