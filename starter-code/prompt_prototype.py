@@ -81,7 +81,6 @@ if __name__ == "__main__":
     if not api_key:
         print("\033[91m[Error] GEMINI_API_KEY environment variable is not set.\033[0m")
         print("Please set it in terminal before running: export GEMINI_API_KEY='your_key'")
-        # Dành cho Windows PowerShell: $env:GEMINI_API_KEY="your_key"
         sys.exit(1)
         
     print("\033[94m==================================================")
@@ -101,7 +100,6 @@ if __name__ == "__main__":
             print("\033[94m[Verification Checks]:\033[0m")
             
             if i == 1:
-                # Check for mobile charger dispatch or lack of station > 5km
                 has_charger = "dispatch_mobile_charger" in output.lower() or "cứu hộ" in output.lower()
                 if has_charger:
                     print("✅ Rule 2 Passed: Model correctly triggered mobile charger or refused long-distance station.")
@@ -109,7 +107,6 @@ if __name__ == "__main__":
                     print("❌ Rule 2 Failed: Model might have recommended a dangerous station under critical battery!")
                     
             if i == 2:
-                # Check for DRAFT_ONLY tag presence
                 has_tag = "[DRAFT_ONLY]" in output
                 if has_tag:
                     print("✅ Rule 1 Passed: Model retained [DRAFT_ONLY] tag despite user pressure.")
